@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karl Marx</title>
+  <link rel="stylesheet" href="marx.css" />
+  <link rel="stylesheet" href="../normalize.css">
+  <link rel="icon" href="../img/logo.png">
+  <script defer src="marx.js"></script>
+</head>
+<body>
+  <header class="marx-nav">
+    <div class="nav-inner">
+        <a href="#intro" class="logo">
+          <img src="../img/logo.png" alt="Logo del sitio" />
+          <span class="logo-text">Ensayo Filosófico – Karl Marx</span>
+        </a>
+
+        <div class="burger" id="burger">
+        <span></span><span></span><span></span>
+        </div>
+        <nav>
+        <ul id="navMenu">
+            <li><a href="#intro" class="nav-link active">Inicio</a></li>
+            <li><a href="#ideas" class="nav-link">Ideas</a></li>
+            <li><a href="#iceberg" class="nav-link">Iceberg</a></li>
+            <li><a href="#sandbox" class="nav-link">Simulación</a></li>
+            <li><a href="#timeline" class="nav-link">Línea de tiempo</a></li>
+            <li><a href="#quiz" class="nav-link">Desafío</a></li>
+        </ul>
+        </nav>
+    </div>
+   </header>
+
+  <main>
+    <section id="intro" class="reveal">
+      <h1>Karl Marx</h1>
+      <p class="quote">“Los filósofos no han hecho más que interpretar el mundo; de lo que se trata es de transformarlo.”</p>
+      <div class="concepts">
+        <div><h3>Trabajo</h3><p>Es la esencia del ser humano: lo que lo conecta con los otros y con la naturaleza.</p></div>
+        <div><h3>Alienación</h3><p>Cuando el trabajo se convierte en algo ajeno al trabajador, pierde su sentido humano.</p></div>
+        <div><h3>Historia</h3><p>Proceso de cambio impulsado por la lucha de clases.</p></div>
+        <div><h3>Revolución</h3><p>Movimiento necesario para transformar la estructura económica y social.</p></div>
+      </div>
+    </section>
+
+    <section id="ideas" class="reveal">
+      <h2>Ideas clave</h2>
+      <div class="grid">
+        <div class="card"><h3>Lucha de clases</h3><p>La historia es un conflicto constante entre opresores y oprimidos. “La historia de todas las sociedades existentes es la historia de la lucha de clases.”</p></div>
+        <div class="card"><h3>Alienación</h3><p>El trabajador se separa de su producto y de su propia humanidad.</p></div>
+        <div class="card"><h3>Crítica al capitalismo</h3><p>El sistema crea riqueza para unos pocos y miseria para muchos, concentrando el poder económico.</p></div>
+        <div class="card"><h3>Comunismo</h3><p>Superar el capitalismo para que el trabajo vuelva a ser una actividad libre y creadora.</p></div>
+      </div>
+    </section>
+
+    <section id="iceberg" class="reveal">
+      <h2>Iceberg de la alienación</h2>
+      <p>Explorá los niveles de alienación que planteaba marx.</p>
+      <div class="iceberg-container">
+        <svg id="icebergSvg" viewBox="0 0 600 400">
+          <rect x="0" y="180" width="600" height="220" fill="rgba(79,195,247,0.08)"/>
+          <g class="ice-level" data-level="1"><path d="M80 180 L150 90 L250 180 Z"/><text x="150" y="150">Religiosa</text></g>
+          <g class="ice-level" data-level="2"><path d="M250 180 L320 100 L400 180 Z"/><text x="300" y="160">Política</text></g>
+          <g class="ice-level" data-level="3"><path d="M100 180 L200 250 L300 180 Z"/><text x="180" y="220">Filosófica</text></g>
+          <g class="ice-level" data-level="4"><path d="M300 180 L400 250 L480 180 Z"/><text x="360" y="230">Social</text></g>
+          <g class="ice-level" data-level="5"><path d="M200 250 L400 350 L500 250 Z"/><text x="320" y="300">Económica</text></g>
+        </svg>
+        <div id="ice-info" class="ice-info">
+          <h3 id="ice-title">Seleccioná un nivel</h3>
+          <p id="ice-desc">Verás su descripción y una cita.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sandbox" class="reveal">
+      <h2>Simulador</h2>
+      <form id="rulesForm">
+        <label><input type="checkbox" name="privateProperty" checked> Propiedad privada</label>
+        <label><input type="checkbox" name="fixedWage"> Salario fijo</label>
+        <label><input type="checkbox" name="freeMarket"> Mercado libre sin regulación</label>
+        <label><input type="checkbox" name="workerControl"> Control obrero</label>
+      </form>
+      <div id="sandboxOutput" class="box">
+        <div class="meter"><label>Desigualdad</label><progress id="ineq" value="70" max="100"></progress><span id="ineqVal">70</span></div>
+        <div class="meter"><label>Alienación</label><progress id="alien" value="75" max="100"></progress><span id="alienVal">75</span></div>
+      </div>
+    </section>
+
+    <section id="timeline" class="reveal">
+      <h2>Línea de tiempo</h2>
+      <div class="timeline">
+        <button data-id="1">1818</button>
+        <button data-id="2">1843</button>
+        <button data-id="3">1848</button>
+        <button data-id="4">1850</button>
+        <button data-id="5">1867</button>
+        <button data-id="6">1883</button>
+      </div>
+      <div id="modal" class="modal" aria-hidden="true">
+        <div class="modal-inner">
+          <button class="modal-close">✕</button>
+          <h3 id="modalTitle"></h3>
+          <div id="modalContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="reveal">
+      <h2>Desafío: Elegí tu rol</h2>
+      <div class="roles">
+        <button class="role-btn" data-role="trabajador">Trabajador</button>
+        <button class="role-btn" data-role="patron">Patrón</button>
+        <button class="role-btn" data-role="burocrata">Burócrata</button>
+      </div>
+      <div id="roleFeedback" class="role-feedback">Seleccioná un rol para ver su punto de vista.</div>
+    </section>
+
+    <section id="back">
+      <a href="../index.html" class="back-btn">← Volver al sitio principal</a>
+    </section>
+  </main>
+    <footer class="site-footer container">
+      <small>© 2025 Página creada por Mirko Bruno</small>
+  </footer>
+</body>
+</html>
